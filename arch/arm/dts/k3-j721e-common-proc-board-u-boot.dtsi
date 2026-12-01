@@ -99,12 +99,21 @@
 	bootph-all;
 };
 
+/*
+ * SERDES cannot be used for USB during USB DFU boot since the clock
+ * configuration at the R5 SPL stage is not available without DM firmware.
+ * Force USB 2.0 only mode which uses the USB 2.0 PHY.
+ */
 &usbss0 {
 	bootph-all;
+	ti,usb2-only;
 };
 
 &usb0 {
 	dr_mode = "peripheral";
+	maximum-speed = "high-speed";
+	/delete-property/ phys;
+	/delete-property/ phy-names;
 	bootph-all;
 };
 
